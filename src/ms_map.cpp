@@ -470,8 +470,8 @@ void MSMap::EIO_AfterDrawMap(uv_work_t *req) {
     argv[1] = Nan::Null();
   }
 
-  Nan::Callback *callback = new Nan::Callback(Nan::New(baton->cb));
-  callback->Call(Nan::GetCurrentContext()->Global(), 2, argv, &resource);
+  Nan::Callback callback(Nan::New(baton->cb));
+  callback.Call(Nan::GetCurrentContext()->Global(), 2, argv, &resource);
 
   baton->map->Unref();
   baton->cb.Reset();
@@ -543,7 +543,7 @@ NAN_METHOD(MSMap::DrawMap) {
 
     Nan::AsyncResource resource("mapserver:callback");
 
-    Nan::Callback *callback = new Nan::Callback(info[0].As<v8::Function>());
-    callback->Call(Nan::GetCurrentContext()->Global(), 2, argv, &resource);
+    Nan::Callback callback(info[0].As<v8::Function>());
+    callback.Call(Nan::GetCurrentContext()->Global(), 2, argv, &resource);
   }
 }
